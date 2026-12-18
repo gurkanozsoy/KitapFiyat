@@ -55,6 +55,10 @@ Oluşan APK dosyası `app/build/outputs/apk/debug/app-debug.apk` konumunda yer a
   - Üst menüdeki **Excel** tuşuyla aktif sekmedeki kitapları (`Kitap Adı`, `Yayınevi`, `Yazar`) `.xlsx` olarak kaydedebilirsiniz.
   - **Diğer → JSON Yedek Al / Yedekten Yükle** ile tüm kütüphanenizi yedekleyip başka cihaza kayıpsız aktarabilirsiniz.
 
+#### Desteklenen Kitapçılar ve Kaynaklar
+- **Fiyat Arama (Mağazalar):** Kitapyurdu, NadirKitap (Sahaf), BKM Kitap, D&R, İdefix
+- **Kitap Bilgileri:** Google Books, OpenLibrary
+
 ### Lisans
 
 Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
@@ -111,6 +115,10 @@ The generated APK will be at `app/build/outputs/apk/debug/app-debug.apk`.
 - **Excel (`.xlsx`) Export & JSON Backup:**
   - Tap **Excel** in the top bar to export the active tab (`Kitap Adı`, `Yayınevi`, `Yazar`) to an `.xlsx` spreadsheet.
   - Use **Diğer → JSON Yedek Al / Yedekten Yükle** to back up and restore your entire collection without losing existing books.
+
+#### Supported Bookstores & Sources
+- **Price Lookup (Stores):** Kitapyurdu, NadirKitap (Second-hand), BKM Kitap, D&R, İdefix
+- **Book Metadata:** Google Books, OpenLibrary
 
 ### License
 
