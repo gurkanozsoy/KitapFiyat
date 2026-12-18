@@ -2,6 +2,16 @@
 
 [Türkçe](#türkçe) | [English](#english)
 
+### Ekran Görüntüleri / Screenshots
+
+<p align="center">
+  <img src="screenshots/kutuphanede.jpg" width="180" alt="Kütüphanede sekmesi" />
+  <img src="screenshots/satin-al.jpg" width="180" alt="Satın Al sekmesi" />
+  <img src="screenshots/kitap-detay.jpg" width="180" alt="Kitap detayı ve fiyatlar" />
+  <img src="screenshots/menu-yedekleme.jpg" width="180" alt="Yedekleme ve tamamlama menüsü" />
+  <img src="screenshots/etiket-yonetimi.jpg" width="180" alt="Tür ve etiket yönetimi" />
+</p>
+
 ---
 
 ## Türkçe
