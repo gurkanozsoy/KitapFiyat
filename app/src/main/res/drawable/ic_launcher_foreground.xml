@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Kitap gölgesi -->
+    <path
+        android:fillColor="#4005111A"
+        android:pathData="M30,30C30,27.8 31.8,26 34,26H70C72.2,26 74,27.8 74,30V76C74,78.2 72.2,80 70,80H34C31.8,80 30,78.2 30,76Z" />
+
+    <!-- Kitap ana gövde (sıcak fildişi kapak) -->
+    <path
+        android:fillColor="#FFFDF7"
+        android:pathData="M28,28C28,25.8 29.8,24 32,24H68C70.2,24 72,25.8 72,28V74C72,76.2 70.2,78 68,78H32C29.8,78 28,76.2 28,74Z" />
+
+    <!-- Cilt sırtı gölgelendirme -->
+    <path
+        android:fillColor="#E8DFCE"
+        android:pathData="M28,28C28,25.8 29.8,24 32,24H37V78H32C29.8,78 28,76.2 28,74Z" />
+
+    <!-- Cilt sırtı ayrım çizgisi -->
+    <path
+        android:fillColor="#D4C7B0"
+        android:pathData="M37,24H38.2V78H37Z" />
+
+    <!-- Alt sayfa kenarı -->
+    <path
+        android:fillColor="#F3ECDC"
+        android:pathData="M32,71.5H70C70.6,71.5 71,72 71,72.6V75C71,76.1 70.1,77 69,77H33C31.9,77 31,76.1 31,75V72.6C31,72 31.4,71.5 32,71.5Z" />
+    <path
+        android:fillColor="#D8CCB6"
+        android:pathData="M33,73.8H69V74.8H33Z" />
+
+    <!-- Minimal kapak başlık çizgileri -->
+    <path
+        android:fillColor="#CFC3AE"
+        android:pathData="M43,39H63C63.8,39 64.5,39.7 64.5,40.5C64.5,41.3 63.8,42 63,42H43C42.2,42 41.5,41.3 41.5,40.5C41.5,39.7 42.2,39 43,39Z" />
+    <path
+        android:fillColor="#DED4C2"
+        android:pathData="M43,45H57C57.7,45 58.2,45.5 58.2,46.2C58.2,46.9 57.7,47.4 57,47.4H43C42.3,47.4 41.8,46.9 41.8,46.2C41.8,45.5 42.3,45 43,45Z" />
+
+    <!-- Kırmızı-terracotta kitap ayracı şeridi -->
+    <path
+        android:fillColor="#E05A3A"
+        android:pathData="M56,24H63V38.5L59.5,35.3L56,38.5Z" />
+
+    <!-- Fiyat rozeti gölgesi -->
+    <path
+        android:fillColor="#4D05111A"
+        android:pathData="M70,53.5A15,15 0 1,1 69.99,53.5Z" />
+
+    <!-- Fiyat rozeti dış beyaz halka -->
+    <path
+        android:fillColor="#FFFDF7"
+        android:pathData="M69,52A15,15 0 1,1 68.99,52Z" />
+
+    <!-- Fiyat rozeti altın-amber degrade dolgu -->
+    <path android:pathData="M69,53.8A13.2,13.2 0 1,1 68.99,53.8Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="78"
+                android:endY="78"
+                android:startX="58"
+                android:startY="55"
+                android:type="linear">
+                <item
+                    android:color="#FCD34D"
+                    android:offset="0.0" />
+                <item
+                    android:color="#F59E0B"
+                    android:offset="0.55" />
+                <item
+                    android:color="#D97706"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Türk Lirası (₺) sembolü -->
+    <!-- Dikey gövde + alt kıvrım -->
+    <path
+        android:fillColor="#0B1E2D"
+        android:pathData="M66.2,59.2H68.8V71.4C70.9,71 72.4,69.3 72.7,67.2H75.2C74.7,71 71.7,73.8 67.6,73.8H66.2V59.2Z" />
+    <!-- Üst çift çizgi -->
+    <path
+        android:fillColor="#0B1E2D"
+        android:pathData="M63.4,63.5L72.6,61.1V63L63.4,65.4Z" />
+    <path
+        android:fillColor="#0B1E2D"
+        android:pathData="M63.4,66.4L72.6,64V65.9L63.4,68.3Z" />
+</vector>
