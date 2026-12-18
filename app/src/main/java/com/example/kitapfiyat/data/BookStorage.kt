@@ -140,8 +140,13 @@ object BookStorage {
         prefs.edit { putString(KEY_TAGS, array.toString()) }
     }
 
-    fun exportBooksToXlsx(context: Context, uri: Uri, books: List<BookInfo>): Boolean {
-        return XlsxExporter.exportBooksToXlsx(context, uri, books)
+    fun exportBooksToXlsx(
+        context: Context,
+        uri: Uri,
+        books: List<BookInfo>,
+        headers: List<String> = listOf("Kitap Adı", "Yayınevi", "Yazar")
+    ): Boolean {
+        return XlsxExporter.exportBooksToXlsx(context, uri, books, headers)
     }
 
     fun serializeBackupJson(books: List<BookInfo>, tags: List<String>): String {

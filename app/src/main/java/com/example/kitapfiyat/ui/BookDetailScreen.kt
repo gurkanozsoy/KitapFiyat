@@ -41,8 +41,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.kitapfiyat.R
 import com.example.kitapfiyat.data.BookInfo
 import com.example.kitapfiyat.data.BookStatus
 import com.example.kitapfiyat.data.CoverImageLoader
@@ -96,16 +98,16 @@ fun BookDetailScreen(
                 },
                 navigationIcon = {
                     TextButton(onClick = onBack) {
-                        Text(text = "Geri")
+                        Text(text = stringResource(R.string.action_back))
                     }
                 },
                 actions = {
                     TextButton(onClick = { isEditDialogOpen = true }) {
-                        Text(text = "Düzenle")
+                        Text(text = stringResource(R.string.action_edit))
                     }
                     TextButton(onClick = onDeleteClick) {
                         Text(
-                            text = "Sil",
+                            text = stringResource(R.string.action_delete),
                             color = MaterialTheme.colorScheme.error
                         )
                     }
@@ -147,7 +149,7 @@ fun BookDetailScreen(
                     } else {
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "Yazar bilgisi eksik (Düzenle ile eklenebilir)",
+                            text = stringResource(R.string.detail_missing_author),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -162,7 +164,7 @@ fun BookDetailScreen(
                     } else {
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Yayınevi bilgisi eksik",
+                            text = stringResource(R.string.detail_missing_publisher),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -170,9 +172,9 @@ fun BookDetailScreen(
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = if (IsbnValidator.isValidIsbn13(book.isbn)) {
-                            "ISBN: ${book.isbn}"
+                            stringResource(R.string.detail_isbn_value, book.isbn)
                         } else {
-                            "ISBN: Belirtilmedi"
+                            stringResource(R.string.detail_isbn_unspecified)
                         },
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -186,9 +188,9 @@ fun BookDetailScreen(
                     OutlinedButton(onClick = { onMoveStatus(targetStatus) }) {
                         Text(
                             text = if (book.status == BookStatus.TO_BUY) {
-                                "Kütüphaneye Taşı"
+                                stringResource(R.string.detail_move_to_library)
                             } else {
-                                "Satın Al Listesine Taşı"
+                                stringResource(R.string.detail_move_to_buy)
                             }
                         )
                     }
@@ -199,7 +201,7 @@ fun BookDetailScreen(
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Tür / Etiketler",
+                    text = stringResource(R.string.detail_tags_title),
                     style = MaterialTheme.typography.titleMedium
                 )
                 val allSelectableTags = (availableTags + book.tags)
@@ -224,7 +226,7 @@ fun BookDetailScreen(
                     OutlinedTextField(
                         value = customTagInput,
                         onValueChange = { customTagInput = it },
-                        placeholder = { Text(text = "Bu kitaba yeni etiket ekle...") },
+                        placeholder = { Text(text = stringResource(R.string.detail_add_tag_placeholder)) },
                         singleLine = true,
                         modifier = Modifier.weight(1f)
                     )
@@ -235,7 +237,7 @@ fun BookDetailScreen(
                         },
                         enabled = customTagInput.trim().isNotEmpty()
                     ) {
-                        Text(text = "Ekle")
+                        Text(text = stringResource(R.string.action_add))
                     }
                 }
             }
@@ -249,7 +251,7 @@ fun BookDetailScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Fiyatlar (${book.offers.size})",
+                        text = stringResource(R.string.detail_prices_title, book.offers.size),
                         style = MaterialTheme.typography.titleMedium
                     )
                     TextButton(
@@ -259,9 +261,9 @@ fun BookDetailScreen(
                         if (isRefreshing) {
                             CircularProgressIndicator(modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(text = "Yenileniyor...")
+                            Text(text = stringResource(R.string.detail_refreshing))
                         } else {
-                            Text(text = "Fiyatları Yenile")
+                            Text(text = stringResource(R.string.detail_refresh_prices))
                         }
                     }
                 }
@@ -281,14 +283,14 @@ fun BookDetailScreen(
                                 modifier = Modifier.weight(1f)
                             )
                             TextButton(onClick = onDismissMessage) {
-                                Text(text = "Kapat")
+                                Text(text = stringResource(R.string.action_close))
                             }
                         }
                     }
                 }
                 if (book.offers.isEmpty()) {
                     Text(
-                        text = "Aktif fiyat bulunamadı.",
+                        text = stringResource(R.string.online_no_offers),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -334,7 +336,7 @@ fun BookDetailScreen(
 
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = "Yazar ve Yayınevinden Diğer Kitaplar",
+                        text = stringResource(R.string.detail_recommendations_title),
                         style = MaterialTheme.typography.titleMedium
                     )
                     book.recommendations.forEach { rec ->
@@ -396,28 +398,28 @@ private fun EditBookMetadataDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = "Kitap Bilgilerini Düzenle") },
+        title = { Text(text = stringResource(R.string.edit_dialog_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = titleInput,
                     onValueChange = { titleInput = it },
-                    label = { Text(text = "Kitap Adı") },
+                    label = { Text(text = stringResource(R.string.edit_label_title)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = authorsInput,
                     onValueChange = { authorsInput = it },
-                    label = { Text(text = "Yazar(lar)") },
-                    placeholder = { Text(text = "Birden fazla ise virgülle ayırın") },
+                    label = { Text(text = stringResource(R.string.edit_label_authors)) },
+                    placeholder = { Text(text = stringResource(R.string.edit_authors_placeholder)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = publisherInput,
                     onValueChange = { publisherInput = it },
-                    label = { Text(text = "Yayınevi") },
+                    label = { Text(text = stringResource(R.string.edit_label_publisher)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -428,12 +430,12 @@ private fun EditBookMetadataDialog(
                 onClick = { onSave(titleInput, authorsInput, publisherInput) },
                 enabled = titleInput.trim().isNotEmpty()
             ) {
-                Text(text = "Kaydet")
+                Text(text = stringResource(R.string.action_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = "İptal")
+                Text(text = stringResource(R.string.action_cancel))
             }
         }
     )
@@ -486,7 +488,7 @@ private fun BookCoverImage(
 
                 else -> {
                     Text(
-                        text = "Kapak yok",
+                        text = stringResource(R.string.detail_no_cover),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

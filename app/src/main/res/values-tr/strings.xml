@@ -1,0 +1,153 @@
+<resources>
+    <string name="app_name">KitapFiyat</string>
+
+    <!-- Top Bar & Menus -->
+    <string name="action_tags">Etiketler</string>
+    <string name="action_excel">Excel</string>
+    <string name="action_more">Diğer</string>
+    <string name="menu_backup_json">JSON Yedek Al</string>
+    <string name="menu_restore_json">Yedekten Yükle</string>
+    <string name="menu_fill_missing">Eksik Bilgileri Tamamla</string>
+    <string name="menu_language">Dil / Language</string>
+
+    <!-- Tabs -->
+    <string name="tab_in_library">Kütüphanede (%1$d)</string>
+    <string name="tab_to_buy">Satın Al (%1$d)</string>
+    <string name="tab_label_in_library">Kütüphanede</string>
+    <string name="tab_label_to_buy">Satın Al</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_recent">Son eklenen</string>
+    <string name="sort_price_asc">En ucuz</string>
+    <string name="sort_price_desc">En pahalı</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">Kapat</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_add">Ekle</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_back">Geri</string>
+    <string name="action_clear">Temizle</string>
+    <string name="action_finish">Bitir</string>
+    <string name="action_retry">Tekrar Dene</string>
+    <string name="action_switch">Geç</string>
+    <string name="action_complete">Tamamla</string>
+    <string name="action_show">Göster</string>
+    <string name="action_hide">Gizle</string>
+    <string name="action_purchased">Alındı</string>
+
+    <!-- Search & Online Search -->
+    <string name="search_placeholder">Kitap, yazar, yayınevi, tür veya ISBN ara…</string>
+    <string name="searching_book_prices">Kitap ve fiyatlar aranıyor (%1$s)%2$s…</string>
+    <string name="searching_queue_suffix"> (+%1$d sırada)</string>
+    <string name="empty_library_hint">Kütüphanenizde henüz kitap yok.\n+ tuşuyla barkod okutabilir veya yukarıdan kitap adı arayabilirsiniz.</string>
+    <string name="empty_to_buy_hint">Satın alınacak kitap listeniz boş.\nYukarıdaki arama kutusuna kitap adı yazıp fiyatıyla birlikte ekleyebilirsiniz.</string>
+    <string name="empty_filter_result">Seçili filtreyle eşleşen kitap bulunamadı.</string>
+    <string name="other_tab_match">\"%1$s\" %2$s sekmesinde mevcut.</string>
+    <string name="online_result_badge">İnternet Sonucu</string>
+    <string name="online_result_badge_loading">İnternet Sonucu • Fiyatlar aranıyor…</string>
+    <string name="online_lowest_price">En düşük fiyat: %1$s</string>
+    <string name="online_fetching_prices">Mağazalardan fiyatlar getiriliyor…</string>
+    <string name="online_no_offers">Aktif fiyat bulunamadı.</string>
+    <string name="online_add_to_buy">Satın Al\'a Ekle</string>
+    <string name="online_add_to_library">Kütüphaneye Ekle</string>
+    <string name="online_searching_message">\"%1$s\" internette aranıyor ve fiyatlar getiriliyor…</string>
+    <string name="online_not_found_title">\"%1$s\" bu listede bulunamadı.</string>
+    <string name="online_not_found_desc">Barkodu okutulmamış bu kitabı internetten bilgileri ve fiyatlarıyla arayabilirsiniz.</string>
+    <string name="online_search_button">İnternette Ara (Fiyatıyla Getir)</string>
+
+    <!-- Stats & Missing Metadata -->
+    <string name="stats_title">%1$s Özeti (%2$d kitap)</string>
+    <string name="stats_total_value">Tahmini en düşük toplam değer: %1$s (%2$d fiyatlı)</string>
+    <string name="stats_top_publisher">En çok yayınevi: %1$s (%2$d)</string>
+    <string name="stats_top_author">En çok yazar: %1$s (%2$d)</string>
+    <string name="missing_meta_banner">%1$d kitabın yazar veya yayınevi eksik.</string>
+    <string name="missing_meta_filling">Eksik bilgiler tamamlanıyor…</string>
+    <string name="missing_meta_checking">0 / %2$d kitap kontrol ediliyor…</string>
+    <string name="missing_meta_item_progress">%1$d / %2$d: %3$s</string>
+
+    <!-- Book Card -->
+    <string name="all_tags_chip">Tüm Türler</string>
+    <string name="card_lowest_price">En düşük: %1$s</string>
+    <string name="card_searching_prices">Fiyatlar aranıyor…</string>
+    <string name="card_no_active_price">Aktif fiyat bulunamadı</string>
+    <string name="card_offers_updating">%1$d fiyat • Güncelleniyor…</string>
+    <string name="card_offers_detail">%1$d fiyat • Detay</string>
+    <string name="card_detail_only">Detay</string>
+
+    <!-- Book Detail -->
+    <string name="detail_missing_author">Yazar bilgisi eksik (Düzenle ile eklenebilir)</string>
+    <string name="detail_missing_publisher">Yayınevi bilgisi eksik</string>
+    <string name="detail_isbn_value">ISBN: %1$s</string>
+    <string name="detail_isbn_unspecified">ISBN: Belirtilmedi</string>
+    <string name="detail_move_to_library">Kütüphaneye Taşı</string>
+    <string name="detail_move_to_buy">Satın Al Listesine Taşı</string>
+    <string name="detail_tags_title">Tür / Etiketler</string>
+    <string name="detail_add_tag_placeholder">Bu kitaba yeni etiket ekle…</string>
+    <string name="detail_prices_title">Fiyatlar (%1$d)</string>
+    <string name="detail_refreshing">Yenileniyor…</string>
+    <string name="detail_refresh_prices">Fiyatları Yenile</string>
+    <string name="detail_recommendations_title">Yazar ve Yayınevinden Diğer Kitaplar</string>
+    <string name="detail_no_cover">Kapak yok</string>
+    <string name="edit_dialog_title">Kitap Bilgilerini Düzenle</string>
+    <string name="edit_label_title">Kitap Adı</string>
+    <string name="edit_label_authors">Yazar(lar)</string>
+    <string name="edit_authors_placeholder">Birden fazla ise virgülle ayırın</string>
+    <string name="edit_label_publisher">Yayınevi</string>
+
+    <!-- Tag Manager -->
+    <string name="tag_manager_title">Tür ve Etiket Yönetimi</string>
+    <string name="tag_new_placeholder">Yeni etiket…</string>
+    <string name="tag_empty">Henüz etiket yok.</string>
+
+    <!-- Language Selector -->
+    <string name="language_dialog_title">Uygulama Dili</string>
+    <string name="language_system">Sistem Dili</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_english">English</string>
+
+    <!-- Scanner -->
+    <string name="scanner_camera_error">Kamera başlatılamadı. Kamera iznini ve cihazınızı kontrol edin.</string>
+    <string name="scanner_flash_on">Flaş Açık</string>
+    <string name="scanner_flash">Flaş</string>
+    <string name="scanner_batch_mode">Seri Tarama</string>
+    <string name="scanner_manual_isbn">Elle ISBN</string>
+    <string name="scanner_batch_status">Seri tarama aktif • %1$d kitap kuyruğa alındı</string>
+    <string name="scanner_last_scanned">Son okunan: %1$s</string>
+    <string name="scanner_permission_rationale">Kitap barkodlarını okutmak için kamera izni gerekiyor.</string>
+    <string name="scanner_grant_permission">Kamera İzni Ver</string>
+    <string name="scanner_manual_isbn_button">Elle ISBN Gir</string>
+    <string name="manual_isbn_dialog_title">Elle ISBN-13 Gir</string>
+    <string name="manual_isbn_dialog_hint">Kitabın arkasındaki 13 haneli ISBN numarasını (978 veya 979 ile başlayan) yazın.</string>
+    <string name="manual_isbn_label">ISBN-13</string>
+    <string name="manual_isbn_error">Geçersiz ISBN-13 kontrol basamağı.</string>
+    <string name="manual_isbn_count">%1$d / 13 rakam</string>
+    <string name="manual_isbn_submit">Sorgula</string>
+
+    <!-- ViewModel Messages -->
+    <string name="msg_invalid_isbn">Geçersiz ISBN-13 formatı: %1$s</string>
+    <string name="msg_isbn_not_found">Bu ISBN (%1$s) için kayıt bulunamadı.</string>
+    <string name="msg_book_updated">Kitap bilgileri güncellendi.</string>
+    <string name="msg_refresh_success">Fiyatlar ve bilgiler güncellendi.</string>
+    <string name="msg_refresh_not_found">Bu ISBN için güncel kayıt bulunamadı.</string>
+    <string name="msg_all_metadata_complete">Tüm kitapların yazar ve yayınevi bilgileri zaten dolu.</string>
+    <string name="msg_missing_filled_count">%1$d kitabın eksik yazar/yayınevi bilgisi tamamlandı.</string>
+    <string name="msg_missing_none_found">Kaynaklarda yeni yazar/yayınevi bilgisi bulunamadı; detaydan elle ekleyebilirsiniz.</string>
+    <string name="msg_missing_cancelled">Eksik bilgi tamamlama durduruldu.</string>
+    <string name="msg_search_min_chars">Arama için en az 2 karakter girin.</string>
+    <string name="msg_online_not_found">\"%1$s\" için internette kayıt bulunamadı.</string>
+    <string name="msg_added_to_list">\"%1$s\" %2$s listesine eklendi.</string>
+    <string name="msg_moved_to_list">\"%1$s\" %2$s listesine taşındı.</string>
+    <string name="msg_excel_saved">Excel dosyası kaydedildi (%1$d kitap — %2$s).</string>
+    <string name="msg_excel_error">Excel dışa aktarma sırasında hata oluştu.</string>
+    <string name="msg_backup_saved">JSON yedeği kaydedildi (%1$d kitap).</string>
+    <string name="msg_backup_error">JSON yedekleme sırasında hata oluştu.</string>
+    <string name="msg_backup_imported">Yedekten %1$d kitap içe aktarıldı (toplam %2$d).</string>
+
+    <!-- Excel Headers -->
+    <string name="excel_col_title">Kitap Adı</string>
+    <string name="excel_col_publisher">Yayınevi</string>
+    <string name="excel_col_author">Yazar</string>
+</resources>

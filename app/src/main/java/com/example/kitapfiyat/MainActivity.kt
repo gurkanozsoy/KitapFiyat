@@ -1,5 +1,6 @@
 package com.example.kitapfiyat
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -18,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import com.example.kitapfiyat.data.AppLanguageManager
 import com.example.kitapfiyat.data.UrlSecurity
 import com.example.kitapfiyat.scanner.ScannerScreen
 import com.example.kitapfiyat.ui.BookDetailScreen
@@ -25,26 +27,40 @@ import com.example.kitapfiyat.ui.BookListScreen
 import com.example.kitapfiyat.ui.KitapFiyatViewModel
 import com.example.kitapfiyat.ui.TagManagerDialog
 import com.example.kitapfiyat.ui.theme.KitapFiyatTheme
-import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     private val viewModel: KitapFiyatViewModel by viewModels()
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguageManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             KitapFiyatTheme {
-                KitapFiyatApp(viewModel = viewModel)
+                KitapFiyatApp(
+                    viewModel = viewModel,
+                    currentLanguageCode = AppLanguageManager.getSavedLanguage(this),
+                    onLanguageSelected = { code ->
+                        AppLanguageManager.setLanguage(this, code)
+                        recreate()
+                    }
+                )
             }
         }
     }
 }
 
 @Composable
-private fun KitapFiyatApp(viewModel: KitapFiyatViewModel) {
+private fun KitapFiyatApp(
+    viewModel: KitapFiyatViewModel,
+    currentLanguageCode: String,
+    onLanguageSelected: (String) -> Unit
+) {
     val context = LocalContext.current
-    val trLocale = remember { Locale.forLanguageTag("tr-TR") }
+    val activeLocale = remember(currentLanguageCode) { AppLanguageManager.getActiveLocale(context) }
     val uiState by viewModel.uiState.collectAsState()
 
     val exportExcelLauncher = rememberLauncherForActivityResult(
@@ -107,7 +123,7 @@ private fun KitapFiyatApp(viewModel: KitapFiyatViewModel) {
         BookDetailScreen(
             book = selectedBook,
             availableTags = uiState.availableTags,
-            trLocale = trLocale,
+            trLocale = activeLocale,
             isRefreshing = uiState.isRefreshingDetail,
             statusMessage = uiState.detailMessage,
             onBack = closeDetail,
@@ -141,7 +157,9 @@ private fun KitapFiyatApp(viewModel: KitapFiyatViewModel) {
 
     BookListScreen(
         uiState = uiState,
-        trLocale = trLocale,
+        trLocale = activeLocale,
+        currentLanguageCode = currentLanguageCode,
+        onLanguageSelected = onLanguageSelected,
         onSelectTab = viewModel::selectTab,
         onOpenTags = { viewModel.setTagManagerOpen(true) },
         onExportExcel = { exportExcelLauncher.launch("kitaplarim.xlsx") },

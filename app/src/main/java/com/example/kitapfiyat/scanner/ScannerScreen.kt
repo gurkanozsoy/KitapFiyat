@@ -46,11 +46,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.kitapfiyat.R
 import com.example.kitapfiyat.data.IsbnValidator
 import java.util.concurrent.Executors
 
@@ -97,6 +99,8 @@ fun ScannerScreen(
         )
     }
 
+    val cameraErrorText = stringResource(R.string.scanner_camera_error)
+
     Box(modifier = modifier.fillMaxSize()) {
         if (hasCameraPermission) {
             CameraPreview(
@@ -111,7 +115,7 @@ fun ScannerScreen(
                 },
                 onError = { error ->
                     Log.e("ScannerScreen", "Kamera hatası", error)
-                    cameraError = "Kamera başlatılamadı. Kamera iznini ve cihazınızı kontrol edin."
+                    cameraError = cameraErrorText
                 }
             )
 
@@ -137,19 +141,29 @@ fun ScannerScreen(
                                 isTorchEnabled = next
                                 boundCamera?.cameraControl?.enableTorch(next)
                             },
-                            label = { Text(text = if (isTorchEnabled) "Flaş Açık" else "Flaş") }
+                            label = {
+                                Text(
+                                    text = stringResource(
+                                        if (isTorchEnabled) R.string.scanner_flash_on else R.string.scanner_flash
+                                    )
+                                )
+                            }
                         )
                     }
                     FilterChip(
                         selected = isBatchMode,
                         onClick = onToggleBatchMode,
-                        label = { Text(text = "Seri Tarama") }
+                        label = { Text(text = stringResource(R.string.scanner_batch_mode)) }
                     )
                     TextButton(onClick = { isManualDialogOpen = true }) {
-                        Text(text = "Elle ISBN")
+                        Text(text = stringResource(R.string.scanner_manual_isbn))
                     }
                     TextButton(onClick = onClose) {
-                        Text(text = if (isBatchMode && batchScannedCount > 0) "Bitir" else "Kapat")
+                        Text(
+                            text = stringResource(
+                                if (isBatchMode && batchScannedCount > 0) R.string.action_finish else R.string.action_close
+                            )
+                        )
                     }
                 }
             }
@@ -187,20 +201,20 @@ fun ScannerScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Seri tarama aktif • $batchScannedCount kitap kuyruğa alındı",
+                                text = stringResource(R.string.scanner_batch_status, batchScannedCount),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                             lastScannedIsbn?.let { isbn ->
                                 Text(
-                                    text = "Son okunan: $isbn",
+                                    text = stringResource(R.string.scanner_last_scanned, isbn),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                             }
                         }
                         TextButton(onClick = onClose) {
-                            Text(text = "Bitir")
+                            Text(text = stringResource(R.string.action_finish))
                         }
                     }
                 }
@@ -215,22 +229,22 @@ fun ScannerScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Kitap barkodlarını okutmak için kamera izni gerekiyor.",
+                    text = stringResource(R.string.scanner_permission_rationale),
                     style = MaterialTheme.typography.bodyLarge
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(
                     onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }
                 ) {
-                    Text(text = "Kamera İzni Ver")
+                    Text(text = stringResource(R.string.scanner_grant_permission))
                 }
                 Spacer(modifier = Modifier.height(12.dp))
                 OutlinedButton(onClick = { isManualDialogOpen = true }) {
-                    Text(text = "Elle ISBN Gir")
+                    Text(text = stringResource(R.string.scanner_manual_isbn_button))
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 TextButton(onClick = onClose) {
-                    Text(text = "Kapat")
+                    Text(text = stringResource(R.string.action_close))
                 }
             }
         }
@@ -249,11 +263,11 @@ private fun ManualIsbnDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = "Elle ISBN-13 Gir") },
+        title = { Text(text = stringResource(R.string.manual_isbn_dialog_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Kitabın arkasındaki 13 haneli ISBN numarasını (978 veya 979 ile başlayan) yazın.",
+                    text = stringResource(R.string.manual_isbn_dialog_hint),
                     style = MaterialTheme.typography.bodySmall
                 )
                 OutlinedTextField(
@@ -264,15 +278,15 @@ private fun ManualIsbnDialog(
                             rawInput = filtered
                         }
                     },
-                    label = { Text(text = "ISBN-13") },
+                    label = { Text(text = stringResource(R.string.manual_isbn_label)) },
                     placeholder = { Text(text = "9789750719387") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     isError = showChecksumError,
                     supportingText = {
                         when {
-                            showChecksumError -> Text(text = "Geçersiz ISBN-13 kontrol basamağı.")
-                            normalized.isNotEmpty() -> Text(text = "${normalized.length} / 13 rakam")
+                            showChecksumError -> Text(text = stringResource(R.string.manual_isbn_error))
+                            normalized.isNotEmpty() -> Text(text = stringResource(R.string.manual_isbn_count, normalized.length))
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
@@ -284,12 +298,12 @@ private fun ManualIsbnDialog(
                 onClick = { onSubmit(normalized) },
                 enabled = isValid
             ) {
-                Text(text = "Sorgula")
+                Text(text = stringResource(R.string.manual_isbn_submit))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = "İptal")
+                Text(text = stringResource(R.string.action_cancel))
             }
         }
     )

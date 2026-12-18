@@ -64,6 +64,8 @@ Oluşan APK dosyası `app/build/outputs/apk/debug/app-debug.apk` konumunda yer a
 - **Excel (`.xlsx`) ve JSON Yedekleme:**
   - Üst menüdeki **Excel** tuşuyla aktif sekmedeki kitapları (`Kitap Adı`, `Yayınevi`, `Yazar`) `.xlsx` olarak kaydedebilirsiniz.
   - **Diğer → JSON Yedek Al / Yedekten Yükle** ile tüm kütüphanenizi yedekleyip başka cihaza kayıpsız aktarabilirsiniz.
+- **Türkçe ve İngilizce Dil Desteği:**
+  - Uygulama cihazınızın sistem dilini otomatik algılar; isterseniz **Diğer → Dil / Language** menüsünden **Sistem Dili**, **Türkçe** veya **English** arasında anında geçiş yapabilirsiniz.
 
 #### Desteklenen Kitapçılar ve Kaynaklar
 - **Fiyat Arama (Mağazalar):** Kitapyurdu, NadirKitap (Sahaf), BKM Kitap, D&R, İdefix
@@ -125,6 +127,8 @@ The generated APK will be at `app/build/outputs/apk/debug/app-debug.apk`.
 - **Excel (`.xlsx`) Export & JSON Backup:**
   - Tap **Excel** in the top bar to export the active tab (`Kitap Adı`, `Yayınevi`, `Yazar`) to an `.xlsx` spreadsheet.
   - Use **Diğer → JSON Yedek Al / Yedekten Yükle** to back up and restore your entire collection without losing existing books.
+- **Turkish & English Language Support:**
+  - The app automatically follows your device language, and you can switch anytime between **System Default**, **Türkçe**, and **English** via **More → Language / Dil**.
 
 #### Supported Bookstores & Sources
 - **Price Lookup (Stores):** Kitapyurdu, NadirKitap (Second-hand), BKM Kitap, D&R, İdefix

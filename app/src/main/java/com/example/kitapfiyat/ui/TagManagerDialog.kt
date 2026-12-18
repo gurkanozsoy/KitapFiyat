@@ -21,7 +21,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.kitapfiyat.R
 
 @Composable
 fun TagManagerDialog(
@@ -37,7 +39,7 @@ fun TagManagerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = "Tür ve Etiket Yönetimi") },
+        title = { Text(text = stringResource(R.string.tag_manager_title)) },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -51,7 +53,7 @@ fun TagManagerDialog(
                     OutlinedTextField(
                         value = newTagInput,
                         onValueChange = { newTagInput = it },
-                        placeholder = { Text(text = "Yeni etiket...") },
+                        placeholder = { Text(text = stringResource(R.string.tag_new_placeholder)) },
                         singleLine = true,
                         modifier = Modifier.weight(1f)
                     )
@@ -62,7 +64,7 @@ fun TagManagerDialog(
                         },
                         enabled = newTagInput.trim().isNotEmpty()
                     ) {
-                        Text(text = "Ekle")
+                        Text(text = stringResource(R.string.action_add))
                     }
                 }
 
@@ -70,7 +72,7 @@ fun TagManagerDialog(
 
                 if (tags.isEmpty()) {
                     Text(
-                        text = "Henüz etiket yok.",
+                        text = stringResource(R.string.tag_empty),
                         style = MaterialTheme.typography.bodySmall
                     )
                 } else {
@@ -101,7 +103,7 @@ fun TagManagerDialog(
                                         },
                                         enabled = editValue.trim().isNotEmpty()
                                     ) {
-                                        Text(text = "Kaydet")
+                                        Text(text = stringResource(R.string.action_save))
                                     }
                                 }
                             } else {
@@ -121,11 +123,11 @@ fun TagManagerDialog(
                                             editValue = tag
                                         }
                                     ) {
-                                        Text(text = "Düzenle")
+                                        Text(text = stringResource(R.string.action_edit))
                                     }
                                     TextButton(onClick = { onDeleteTag(tag) }) {
                                         Text(
-                                            text = "Sil",
+                                            text = stringResource(R.string.action_delete),
                                             color = MaterialTheme.colorScheme.error
                                         )
                                     }
@@ -138,7 +140,7 @@ fun TagManagerDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = "Kapat")
+                Text(text = stringResource(R.string.action_close))
             }
         }
     )

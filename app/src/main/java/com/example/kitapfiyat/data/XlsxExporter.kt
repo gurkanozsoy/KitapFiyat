@@ -10,11 +10,17 @@ import java.util.zip.ZipOutputStream
 
 object XlsxExporter {
     private val columns = listOf("A", "B", "C")
+    private val defaultHeaders = listOf("Kitap Adı", "Yayınevi", "Yazar")
     private val formulaTriggerChars = charArrayOf('=', '+', '-', '@', '\t', '\r')
 
-    fun exportBooksToXlsx(context: Context, uri: Uri, books: List<BookInfo>): Boolean {
+    fun exportBooksToXlsx(
+        context: Context,
+        uri: Uri,
+        books: List<BookInfo>,
+        headers: List<String> = defaultHeaders
+    ): Boolean {
         return try {
-            val bytes = exportBooksToXlsxBytes(books)
+            val bytes = exportBooksToXlsxBytes(books, headers)
             context.contentResolver.openOutputStream(uri)?.use { outputStream ->
                 outputStream.write(bytes)
                 outputStream.flush()
@@ -26,14 +32,18 @@ object XlsxExporter {
         }
     }
 
-    fun exportBooksToXlsxBytes(books: List<BookInfo>): ByteArray {
+    fun exportBooksToXlsxBytes(
+        books: List<BookInfo>,
+        headers: List<String> = defaultHeaders
+    ): ByteArray {
+        val safeHeaders = if (headers.size == 3) headers else defaultHeaders
         val buffer = ByteArrayOutputStream()
         ZipOutputStream(buffer).use { zip ->
             writeZipEntry(zip, "[Content_Types].xml", buildContentTypesXml())
             writeZipEntry(zip, "_rels/.rels", buildRootRelsXml())
             writeZipEntry(zip, "xl/workbook.xml", buildWorkbookXml())
             writeZipEntry(zip, "xl/_rels/workbook.xml.rels", buildWorkbookRelsXml())
-            writeZipEntry(zip, "xl/worksheets/sheet1.xml", buildWorksheetXml(books))
+            writeZipEntry(zip, "xl/worksheets/sheet1.xml", buildWorksheetXml(books, safeHeaders))
         }
         return buffer.toByteArray()
     }
@@ -114,11 +124,11 @@ object XlsxExporter {
         </Relationships>
     """.trimIndent()
 
-    private fun buildWorksheetXml(books: List<BookInfo>): String = buildString {
+    private fun buildWorksheetXml(books: List<BookInfo>, headers: List<String>): String = buildString {
         append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
         append("<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">")
         append("<sheetData>")
-        appendRow(1, listOf("Kitap Adı", "Yayınevi", "Yazar"))
+        appendRow(1, headers.map { sanitizeSpreadsheetCell(it) })
         books.forEachIndexed { index, book ->
             appendRow(
                 index + 2,

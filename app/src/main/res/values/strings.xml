@@ -1,3 +1,153 @@
 <resources>
-    <string name="app_name">Kitap Fiyat</string>
+    <string name="app_name">KitapFiyat</string>
+
+    <!-- Top Bar & Menus -->
+    <string name="action_tags">Tags</string>
+    <string name="action_excel">Excel</string>
+    <string name="action_more">More</string>
+    <string name="menu_backup_json">Export JSON Backup</string>
+    <string name="menu_restore_json">Restore from Backup</string>
+    <string name="menu_fill_missing">Fill Missing Info</string>
+    <string name="menu_language">Language / Dil</string>
+
+    <!-- Tabs -->
+    <string name="tab_in_library">In Library (%1$d)</string>
+    <string name="tab_to_buy">To Buy (%1$d)</string>
+    <string name="tab_label_in_library">In Library</string>
+    <string name="tab_label_to_buy">To Buy</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_recent">Recent</string>
+    <string name="sort_price_asc">Lowest Price</string>
+    <string name="sort_price_desc">Highest Price</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_add">Add</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_back">Back</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_finish">Finish</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_switch">Switch</string>
+    <string name="action_complete">Complete</string>
+    <string name="action_show">Show</string>
+    <string name="action_hide">Hide</string>
+    <string name="action_purchased">Bought</string>
+
+    <!-- Search & Online Search -->
+    <string name="search_placeholder">Search title, author, publisher, tag, or ISBN…</string>
+    <string name="searching_book_prices">Searching book &amp; prices (%1$s)%2$s…</string>
+    <string name="searching_queue_suffix"> (+%1$d queued)</string>
+    <string name="empty_library_hint">No books in your library yet.\nTap + to scan a barcode or search by title above.</string>
+    <string name="empty_to_buy_hint">Your wishlist is empty.\nType a book title above to search online with prices.</string>
+    <string name="empty_filter_result">No books match the selected filter.</string>
+    <string name="other_tab_match">\"%1$s\" is already in the %2$s tab.</string>
+    <string name="online_result_badge">Online Result</string>
+    <string name="online_result_badge_loading">Online Result • Fetching prices…</string>
+    <string name="online_lowest_price">Lowest price: %1$s</string>
+    <string name="online_fetching_prices">Fetching prices from bookstores…</string>
+    <string name="online_no_offers">No active price found.</string>
+    <string name="online_add_to_buy">Add to To Buy</string>
+    <string name="online_add_to_library">Add to Library</string>
+    <string name="online_searching_message">Searching \"%1$s\" online and fetching prices…</string>
+    <string name="online_not_found_title">\"%1$s\" was not found in this list.</string>
+    <string name="online_not_found_desc">You can search for this unscanned book online to get its details and prices.</string>
+    <string name="online_search_button">Search Online (With Prices)</string>
+
+    <!-- Stats & Missing Metadata -->
+    <string name="stats_title">%1$s Summary (%2$d books)</string>
+    <string name="stats_total_value">Estimated lowest total: %1$s (%2$d priced)</string>
+    <string name="stats_top_publisher">Top publisher: %1$s (%2$d)</string>
+    <string name="stats_top_author">Top author: %1$s (%2$d)</string>
+    <string name="missing_meta_banner">%1$d book(s) missing author or publisher.</string>
+    <string name="missing_meta_filling">Filling missing info…</string>
+    <string name="missing_meta_checking">Checking %1$d / %2$d books…</string>
+    <string name="missing_meta_item_progress">%1$d / %2$d: %3$s</string>
+
+    <!-- Book Card -->
+    <string name="all_tags_chip">All Tags</string>
+    <string name="card_lowest_price">Lowest: %1$s</string>
+    <string name="card_searching_prices">Searching prices…</string>
+    <string name="card_no_active_price">No active price found</string>
+    <string name="card_offers_updating">%1$d offers • Updating…</string>
+    <string name="card_offers_detail">%1$d offers • Details</string>
+    <string name="card_detail_only">Details</string>
+
+    <!-- Book Detail -->
+    <string name="detail_missing_author">Author missing (tap Edit to add)</string>
+    <string name="detail_missing_publisher">Publisher missing</string>
+    <string name="detail_isbn_value">ISBN: %1$s</string>
+    <string name="detail_isbn_unspecified">ISBN: Not specified</string>
+    <string name="detail_move_to_library">Move to Library</string>
+    <string name="detail_move_to_buy">Move to To Buy</string>
+    <string name="detail_tags_title">Genres / Tags</string>
+    <string name="detail_add_tag_placeholder">Add tag to this book…</string>
+    <string name="detail_prices_title">Prices (%1$d)</string>
+    <string name="detail_refreshing">Refreshing…</string>
+    <string name="detail_refresh_prices">Refresh Prices</string>
+    <string name="detail_recommendations_title">More by Author &amp; Publisher</string>
+    <string name="detail_no_cover">No cover</string>
+    <string name="edit_dialog_title">Edit Book Details</string>
+    <string name="edit_label_title">Book Title</string>
+    <string name="edit_label_authors">Author(s)</string>
+    <string name="edit_authors_placeholder">Separate multiple with commas</string>
+    <string name="edit_label_publisher">Publisher</string>
+
+    <!-- Tag Manager -->
+    <string name="tag_manager_title">Genre &amp; Tag Manager</string>
+    <string name="tag_new_placeholder">New tag…</string>
+    <string name="tag_empty">No tags yet.</string>
+
+    <!-- Language Selector -->
+    <string name="language_dialog_title">App Language</string>
+    <string name="language_system">System Default</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_english">English</string>
+
+    <!-- Scanner -->
+    <string name="scanner_camera_error">Could not start camera. Check camera permission and device.</string>
+    <string name="scanner_flash_on">Flash On</string>
+    <string name="scanner_flash">Flash</string>
+    <string name="scanner_batch_mode">Batch Scan</string>
+    <string name="scanner_manual_isbn">Manual ISBN</string>
+    <string name="scanner_batch_status">Batch scan active • %1$d book(s) queued</string>
+    <string name="scanner_last_scanned">Last scanned: %1$s</string>
+    <string name="scanner_permission_rationale">Camera permission is required to scan book barcodes.</string>
+    <string name="scanner_grant_permission">Grant Camera Permission</string>
+    <string name="scanner_manual_isbn_button">Enter ISBN Manually</string>
+    <string name="manual_isbn_dialog_title">Enter ISBN-13 Manually</string>
+    <string name="manual_isbn_dialog_hint">Enter the 13-digit ISBN on the back of the book (starting with 978 or 979).</string>
+    <string name="manual_isbn_label">ISBN-13</string>
+    <string name="manual_isbn_error">Invalid ISBN-13 check digit.</string>
+    <string name="manual_isbn_count">%1$d / 13 digits</string>
+    <string name="manual_isbn_submit">Search</string>
+
+    <!-- ViewModel Messages -->
+    <string name="msg_invalid_isbn">Invalid ISBN-13 format: %1$s</string>
+    <string name="msg_isbn_not_found">No record found for ISBN (%1$s).</string>
+    <string name="msg_book_updated">Book details updated.</string>
+    <string name="msg_refresh_success">Prices and details updated.</string>
+    <string name="msg_refresh_not_found">No current record found for this ISBN.</string>
+    <string name="msg_all_metadata_complete">All books already have author and publisher info.</string>
+    <string name="msg_missing_filled_count">Completed missing author/publisher for %1$d book(s).</string>
+    <string name="msg_missing_none_found">No new author/publisher found online; you can add it manually from details.</string>
+    <string name="msg_missing_cancelled">Missing info fill cancelled.</string>
+    <string name="msg_search_min_chars">Enter at least 2 characters to search.</string>
+    <string name="msg_online_not_found">No online result found for \"%1$s\".</string>
+    <string name="msg_added_to_list">\"%1$s\" added to %2$s.</string>
+    <string name="msg_moved_to_list">\"%1$s\" moved to %2$s.</string>
+    <string name="msg_excel_saved">Excel file saved (%1$d books — %2$s).</string>
+    <string name="msg_excel_error">Error while exporting Excel file.</string>
+    <string name="msg_backup_saved">JSON backup saved (%1$d books).</string>
+    <string name="msg_backup_error">Error while saving JSON backup.</string>
+    <string name="msg_backup_imported">Imported %1$d books from backup (total %2$d).</string>
+
+    <!-- Excel Headers -->
+    <string name="excel_col_title">Book Title</string>
+    <string name="excel_col_publisher">Publisher</string>
+    <string name="excel_col_author">Author</string>
 </resources>

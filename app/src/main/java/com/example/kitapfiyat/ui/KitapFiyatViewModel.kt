@@ -1,9 +1,13 @@
 package com.example.kitapfiyat.ui
 
 import android.app.Application
+import android.content.Context
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.kitapfiyat.R
+import com.example.kitapfiyat.data.AppLanguageManager
 import com.example.kitapfiyat.data.BackupImportResult
 import com.example.kitapfiyat.data.BookInfo
 import com.example.kitapfiyat.data.BookLookupClient
@@ -61,6 +65,16 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
     private var fillMissingJob: Job? = null
     private var onlineSearchJob: Job? = null
 
+    private fun localizedContext(): Context = AppLanguageManager.wrapContext(getApplication())
+
+    private fun str(@StringRes resId: Int, vararg args: Any): String =
+        localizedContext().getString(resId, *args)
+
+    private fun tabLabel(status: BookStatus): String = when (status) {
+        BookStatus.IN_LIBRARY -> str(R.string.tab_label_in_library)
+        BookStatus.TO_BUY -> str(R.string.tab_label_to_buy)
+    }
+
     init {
         loadInitialData()
     }
@@ -108,7 +122,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
         val isbn = IsbnValidator.normalize(rawIsbn)
         if (!IsbnValidator.isValidIsbn13(isbn)) {
             _uiState.update {
-                it.copy(statusMessage = "Geçersiz ISBN-13 formatı: $rawIsbn")
+                it.copy(statusMessage = str(R.string.msg_invalid_isbn, rawIsbn))
             }
             return
         }
@@ -194,7 +208,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
 
                         is BookLookupResult.NotFound -> {
                             _uiState.update {
-                                it.copy(statusMessage = "Bu ISBN ($isbn) için kayıt bulunamadı.")
+                                it.copy(statusMessage = str(R.string.msg_isbn_not_found, isbn))
                             }
                         }
 
@@ -258,7 +272,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
         val trimmed = rawQuery.trim()
         if (trimmed.length < 2) {
             _uiState.update {
-                it.copy(onlineSearchError = "Arama için en az 2 karakter girin.")
+                it.copy(onlineSearchError = str(R.string.msg_search_min_chars))
             }
             return
         }
@@ -304,7 +318,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
                     _uiState.update {
                         it.copy(
                             isOnlineSearching = false,
-                            onlineSearchError = "\"$trimmed\" için internette kayıt bulunamadı."
+                            onlineSearchError = str(R.string.msg_online_not_found, trimmed)
                         )
                     }
                 }
@@ -358,7 +372,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
                 isOnlineSearching = false,
                 onlineSearchResult = null,
                 onlineSearchError = null,
-                statusMessage = "\"${bookToSave.title}\" ${targetStatus.label} listesine eklendi."
+                statusMessage = str(R.string.msg_added_to_list, bookToSave.title, tabLabel(targetStatus))
             )
         }
         viewModelScope.launch(Dispatchers.IO) {
@@ -376,8 +390,8 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
             it.copy(
                 books = updated,
                 selectedTab = targetStatus,
-                detailMessage = "\"${targetBook.title}\" ${targetStatus.label} listesine taşındı.",
-                statusMessage = "\"${targetBook.title}\" ${targetStatus.label} listesine taşındı."
+                detailMessage = str(R.string.msg_moved_to_list, targetBook.title, tabLabel(targetStatus)),
+                statusMessage = str(R.string.msg_moved_to_list, targetBook.title, tabLabel(targetStatus))
             )
         }
         viewModelScope.launch(Dispatchers.IO) {
@@ -449,7 +463,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
             }
         }
         _uiState.update {
-            it.copy(books = updatedBooks, detailMessage = "Kitap bilgileri güncellendi.")
+            it.copy(books = updatedBooks, detailMessage = str(R.string.msg_book_updated))
         }
         viewModelScope.launch(Dispatchers.IO) {
             BookStorage.saveBooks(getApplication(), updatedBooks)
@@ -485,7 +499,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
                         it.copy(
                             books = updated,
                             isRefreshingDetail = false,
-                            detailMessage = "Fiyatlar ve bilgiler güncellendi."
+                            detailMessage = str(R.string.msg_refresh_success)
                         )
                     }
                     withContext(Dispatchers.IO) {
@@ -497,7 +511,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
                     _uiState.update {
                         it.copy(
                             isRefreshingDetail = false,
-                            detailMessage = "Bu ISBN için güncel kayıt bulunamadı."
+                            detailMessage = str(R.string.msg_refresh_not_found)
                         )
                     }
                 }
@@ -518,7 +532,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
         }
         if (targets.isEmpty()) {
             _uiState.update {
-                it.copy(statusMessage = "Tüm kitapların yazar ve yayınevi bilgileri zaten dolu.")
+                it.copy(statusMessage = str(R.string.msg_all_metadata_complete))
             }
             return
         }
@@ -529,7 +543,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
             _uiState.update {
                 it.copy(
                     isFillingMissingMetadata = true,
-                    missingMetadataProgress = "0 / ${targets.size} kitap kontrol ediliyor..."
+                    missingMetadataProgress = str(R.string.missing_meta_checking, 0, targets.size)
                 )
             }
 
@@ -537,7 +551,12 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
                 targets.forEachIndexed { index, target ->
                     _uiState.update {
                         it.copy(
-                            missingMetadataProgress = "${index + 1} / ${targets.size}: ${target.title.take(28)}"
+                            missingMetadataProgress = str(
+                                R.string.missing_meta_item_progress,
+                                index + 1,
+                                targets.size,
+                                target.title.take(28)
+                            )
                         )
                     }
                     val enriched = BookLookupClient.fetchMissingMetadata(appContext, target)
@@ -567,9 +586,9 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
                         isFillingMissingMetadata = false,
                         missingMetadataProgress = null,
                         statusMessage = if (updatedCount > 0) {
-                            "$updatedCount kitabın eksik yazar/yayınevi bilgisi tamamlandı."
+                            str(R.string.msg_missing_filled_count, updatedCount)
                         } else {
-                            "Kaynaklarda yeni yazar/yayınevi bilgisi bulunamadı; detaydan elle ekleyebilirsiniz."
+                            str(R.string.msg_missing_none_found)
                         }
                     )
                 }
@@ -588,7 +607,7 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
             it.copy(
                 isFillingMissingMetadata = false,
                 missingMetadataProgress = null,
-                statusMessage = "Eksik bilgi tamamlama durduruldu."
+                statusMessage = str(R.string.msg_missing_cancelled)
             )
         }
     }
@@ -704,16 +723,21 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
     fun exportExcel(uri: Uri) {
         val activeTab = _uiState.value.selectedTab
         val booksSnapshot = _uiState.value.books.filter { it.status == activeTab }
+        val headers = listOf(
+            str(R.string.excel_col_title),
+            str(R.string.excel_col_publisher),
+            str(R.string.excel_col_author)
+        )
         viewModelScope.launch {
             val ok = withContext(Dispatchers.IO) {
-                BookStorage.exportBooksToXlsx(getApplication(), uri, booksSnapshot)
+                BookStorage.exportBooksToXlsx(getApplication(), uri, booksSnapshot, headers)
             }
             _uiState.update {
                 it.copy(
                     statusMessage = if (ok) {
-                        "Excel dosyası kaydedildi (${booksSnapshot.size} kitap — ${activeTab.label})."
+                        str(R.string.msg_excel_saved, booksSnapshot.size, tabLabel(activeTab))
                     } else {
-                        "Excel dışa aktarma sırasında hata oluştu."
+                        str(R.string.msg_excel_error)
                     }
                 )
             }
@@ -729,9 +753,9 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
             _uiState.update {
                 it.copy(
                     statusMessage = if (ok) {
-                        "JSON yedeği kaydedildi (${snapshot.books.size} kitap)."
+                        str(R.string.msg_backup_saved, snapshot.books.size)
                     } else {
-                        "JSON yedekleme sırasında hata oluştu."
+                        str(R.string.msg_backup_error)
                     }
                 )
             }
@@ -752,7 +776,11 @@ class KitapFiyatViewModel(application: Application) : AndroidViewModel(applicati
                         it.copy(
                             books = mergedBooks,
                             availableTags = mergedTags,
-                            statusMessage = "Yedekten ${result.data.books.size} kitap içe aktarıldı (toplam ${mergedBooks.size})."
+                            statusMessage = str(
+                                R.string.msg_backup_imported,
+                                result.data.books.size,
+                                mergedBooks.size
+                            )
                         )
                     }
                     withContext(Dispatchers.IO) {

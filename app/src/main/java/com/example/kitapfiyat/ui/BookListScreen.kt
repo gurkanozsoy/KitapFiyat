@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -33,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
@@ -47,10 +49,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.kitapfiyat.R
+import com.example.kitapfiyat.data.AppLanguageManager
 import com.example.kitapfiyat.data.BookInfo
 import com.example.kitapfiyat.data.BookSortOrder
 import com.example.kitapfiyat.data.BookStatus
@@ -66,6 +71,8 @@ private const val PAGE_SIZE = 20
 fun BookListScreen(
     uiState: KitapFiyatUiState,
     trLocale: Locale,
+    currentLanguageCode: String,
+    onLanguageSelected: (String) -> Unit,
     onSelectTab: (BookStatus) -> Unit,
     onOpenTags: () -> Unit,
     onExportExcel: () -> Unit,
@@ -89,6 +96,8 @@ fun BookListScreen(
     onDeleteBook: (String) -> Unit
 ) {
     var isMoreMenuOpen by remember { mutableStateOf(false) }
+    var isLanguageDialogOpen by remember { mutableStateOf(false) }
+
     val inLibraryCount = remember(uiState.books) {
         uiState.books.count { it.status == BookStatus.IN_LIBRARY }
     }
@@ -100,31 +109,42 @@ fun BookListScreen(
     }
     val stats = remember(tabBooks) { computeLibraryStats(tabBooks) }
 
+    if (isLanguageDialogOpen) {
+        LanguageSelectorDialog(
+            currentLanguageCode = currentLanguageCode,
+            onSelect = { code ->
+                isLanguageDialogOpen = false
+                onLanguageSelected(code)
+            },
+            onDismiss = { isLanguageDialogOpen = false }
+        )
+    }
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text(text = "KitapFiyat") },
+                title = { Text(text = stringResource(R.string.app_name)) },
                 actions = {
                     TextButton(onClick = onOpenTags) {
-                        Text(text = "Etiketler")
+                        Text(text = stringResource(R.string.action_tags))
                     }
                     TextButton(
                         onClick = onExportExcel,
                         enabled = tabBooks.isNotEmpty()
                     ) {
-                        Text(text = "Excel")
+                        Text(text = stringResource(R.string.action_excel))
                     }
                     Box {
                         TextButton(onClick = { isMoreMenuOpen = true }) {
-                            Text(text = "Diğer")
+                            Text(text = stringResource(R.string.action_more))
                         }
                         DropdownMenu(
                             expanded = isMoreMenuOpen,
                             onDismissRequest = { isMoreMenuOpen = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text(text = "JSON Yedek Al") },
+                                text = { Text(text = stringResource(R.string.menu_backup_json)) },
                                 enabled = uiState.books.isNotEmpty(),
                                 onClick = {
                                     isMoreMenuOpen = false
@@ -132,18 +152,25 @@ fun BookListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text(text = "Yedekten Yükle") },
+                                text = { Text(text = stringResource(R.string.menu_restore_json)) },
                                 onClick = {
                                     isMoreMenuOpen = false
                                     onImportBackup()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text(text = "Eksik Bilgileri Tamamla") },
+                                text = { Text(text = stringResource(R.string.menu_fill_missing)) },
                                 enabled = uiState.books.isNotEmpty() && !uiState.isFillingMissingMetadata,
                                 onClick = {
                                     isMoreMenuOpen = false
                                     onFillMissingMetadata()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(text = stringResource(R.string.menu_language)) },
+                                onClick = {
+                                    isMoreMenuOpen = false
+                                    isLanguageDialogOpen = true
                                 }
                             )
                         }
@@ -169,12 +196,12 @@ fun BookListScreen(
                 Tab(
                     selected = uiState.selectedTab == BookStatus.IN_LIBRARY,
                     onClick = { onSelectTab(BookStatus.IN_LIBRARY) },
-                    text = { Text(text = "Kütüphanede ($inLibraryCount)") }
+                    text = { Text(text = stringResource(R.string.tab_in_library, inLibraryCount)) }
                 )
                 Tab(
                     selected = uiState.selectedTab == BookStatus.TO_BUY,
                     onClick = { onSelectTab(BookStatus.TO_BUY) },
-                    text = { Text(text = "Satın Al ($toBuyCount)") }
+                    text = { Text(text = stringResource(R.string.tab_to_buy, toBuyCount)) }
                 )
             }
 
@@ -190,12 +217,16 @@ fun BookListScreen(
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(18.dp))
                         val queueText = if (uiState.pendingQueue.isNotEmpty()) {
-                            " (+${uiState.pendingQueue.size} sırada)"
+                            stringResource(R.string.searching_queue_suffix, uiState.pendingQueue.size)
                         } else {
                             ""
                         }
                         Text(
-                            text = "Kitap ve fiyatlar aranıyor (${uiState.activeLookupIsbn.orEmpty()})$queueText...",
+                            text = stringResource(
+                                R.string.searching_book_prices,
+                                uiState.activeLookupIsbn.orEmpty(),
+                                queueText
+                            ),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -228,7 +259,7 @@ fun BookListScreen(
                             modifier = Modifier.weight(1f)
                         )
                         TextButton(onClick = onDismissStatusMessage) {
-                            Text(text = "Kapat")
+                            Text(text = stringResource(R.string.action_close))
                         }
                     }
                 }
@@ -237,7 +268,7 @@ fun BookListScreen(
             OutlinedTextField(
                 value = uiState.searchQuery,
                 onValueChange = onSearchQueryChange,
-                placeholder = { Text(text = "Kitap, yazar, yayınevi, tür veya ISBN ara...") },
+                placeholder = { Text(text = stringResource(R.string.search_placeholder)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(
@@ -246,7 +277,7 @@ fun BookListScreen(
                 trailingIcon = if (uiState.searchQuery.isNotEmpty()) {
                     {
                         TextButton(onClick = { onSearchQueryChange("") }) {
-                            Text(text = "Temizle")
+                            Text(text = stringResource(R.string.action_clear))
                         }
                     }
                 } else {
@@ -277,6 +308,9 @@ fun BookListScreen(
             } else {
                 BookStatus.IN_LIBRARY
             }
+            val otherTabLabel = stringResource(
+                if (otherTab == BookStatus.IN_LIBRARY) R.string.tab_label_in_library else R.string.tab_label_to_buy
+            )
             val otherTabMatch = remember(uiState.books, otherTab, normalizedQuery) {
                 if (normalizedQuery.length < 2) {
                     null
@@ -314,12 +348,16 @@ fun BookListScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = "\"${otherTabMatch.title}\" ${otherTab.label} sekmesinde mevcut.",
+                                    text = stringResource(
+                                        R.string.other_tab_match,
+                                        otherTabMatch.title,
+                                        otherTabLabel
+                                    ),
                                     style = MaterialTheme.typography.bodySmall,
                                     modifier = Modifier.weight(1f)
                                 )
                                 TextButton(onClick = { onSelectTab(otherTab) }) {
-                                    Text(text = "Geç")
+                                    Text(text = stringResource(R.string.action_switch))
                                 }
                             }
                         }
@@ -347,11 +385,13 @@ fun BookListScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (uiState.selectedTab == BookStatus.IN_LIBRARY) {
-                            "Kütüphanenizde henüz kitap yok.\n+ tuşuyla barkod okutabilir veya yukarıdan kitap adı arayabilirsiniz."
-                        } else {
-                            "Satın alınacak kitap listeniz boş.\nYukarıdaki arama kutusuna kitap adı yazıp fiyatıyla birlikte ekleyebilirsiniz."
-                        },
+                        text = stringResource(
+                            if (uiState.selectedTab == BookStatus.IN_LIBRARY) {
+                                R.string.empty_library_hint
+                            } else {
+                                R.string.empty_to_buy_hint
+                            }
+                        ),
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }
@@ -378,9 +418,16 @@ fun BookListScreen(
                     emptyList()
                 }
 
+                val activeTabLabel = stringResource(
+                    if (uiState.selectedTab == BookStatus.IN_LIBRARY) {
+                        R.string.tab_label_in_library
+                    } else {
+                        R.string.tab_label_to_buy
+                    }
+                )
                 LibraryStatsCard(
                     stats = stats,
-                    tabLabel = uiState.selectedTab.label,
+                    tabLabel = activeTabLabel,
                     expanded = uiState.isStatsExpanded,
                     trLocale = trLocale,
                     onToggle = onToggleStats
@@ -393,10 +440,15 @@ fun BookListScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     BookSortOrder.entries.forEach { option ->
+                        val sortRes = when (option) {
+                            BookSortOrder.RECENT -> R.string.sort_recent
+                            BookSortOrder.PRICE_ASC -> R.string.sort_price_asc
+                            BookSortOrder.PRICE_DESC -> R.string.sort_price_desc
+                        }
                         FilterChip(
                             selected = uiState.sortOrder == option,
                             onClick = { onSortOrderChange(option) },
-                            label = { Text(text = option.label) }
+                            label = { Text(text = stringResource(sortRes)) }
                         )
                     }
                 }
@@ -411,7 +463,7 @@ fun BookListScreen(
                             FilterChip(
                                 selected = uiState.selectedTagFilter == null,
                                 onClick = { onTagFilterSelect(null) },
-                                label = { Text(text = "Tüm Türler") }
+                                label = { Text(text = stringResource(R.string.all_tags_chip)) }
                             )
                         }
                         items(uiState.availableTags, key = { it.lowercase(trLocale) }) { tag ->
@@ -433,7 +485,7 @@ fun BookListScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Seçili filtreyle eşleşen kitap bulunamadı.",
+                            text = stringResource(R.string.empty_filter_result),
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }
@@ -480,23 +532,65 @@ fun BookListScreen(
                             onClick = { onPageChange((safePage - 1).coerceAtLeast(1)) },
                             enabled = safePage > 1
                         ) {
-                            Text(text = "Önceki")
+                            Text(text = stringResource(R.string.action_back))
                         }
                         Text(
-                            text = "Sayfa $safePage / $totalPages (${sortedBooks.size} kitap)",
+                            text = "$safePage / $totalPages (${sortedBooks.size})",
                             style = MaterialTheme.typography.labelMedium
                         )
                         TextButton(
                             onClick = { onPageChange((safePage + 1).coerceAtMost(totalPages)) },
                             enabled = safePage < totalPages
                         ) {
-                            Text(text = "Sonraki")
+                            Text(text = "→")
                         }
                     }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun LanguageSelectorDialog(
+    currentLanguageCode: String,
+    onSelect: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val options = listOf(
+        AppLanguageManager.LANG_SYSTEM to stringResource(R.string.language_system),
+        AppLanguageManager.LANG_TURKISH to stringResource(R.string.language_turkish),
+        AppLanguageManager.LANG_ENGLISH to stringResource(R.string.language_english)
+    )
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = stringResource(R.string.language_dialog_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                options.forEach { (code, label) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onSelect(code) }
+                            .padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        RadioButton(
+                            selected = currentLanguageCode == code,
+                            onClick = { onSelect(code) }
+                        )
+                        Text(text = label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.action_close))
+            }
+        }
+    )
 }
 
 @Composable
@@ -539,13 +633,15 @@ private fun OnlineSearchWhiteCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = if (isSearching) "İnternet Sonucu • Fiyatlar aranıyor..." else "İnternet Sonucu",
+                            text = stringResource(
+                                if (isSearching) R.string.online_result_badge_loading else R.string.online_result_badge
+                            ),
                             style = MaterialTheme.typography.labelMedium,
                             color = accentBlue,
                             fontWeight = FontWeight.SemiBold
                         )
                         TextButton(onClick = onClear) {
-                            Text(text = "Kapat", color = inkSecondary)
+                            Text(text = stringResource(R.string.action_close), color = inkSecondary)
                         }
                     }
 
@@ -584,8 +680,9 @@ private fun OnlineSearchWhiteCard(
 
                     val cheapest = resultBook.offers.minByOrNull { it.price }
                     if (cheapest != null) {
+                        val formatted = String.format(trLocale, "%.2f TL", cheapest.price)
                         Text(
-                            text = "En düşük fiyat: ${String.format(trLocale, "%.2f TL", cheapest.price)}",
+                            text = stringResource(R.string.online_lowest_price, formatted),
                             style = MaterialTheme.typography.titleSmall,
                             color = priceColor,
                             fontWeight = FontWeight.Bold
@@ -616,7 +713,9 @@ private fun OnlineSearchWhiteCard(
                         }
                     } else {
                         Text(
-                            text = if (isSearching) "Mağazalardan fiyatlar getiriliyor..." else "Aktif fiyat bulunamadı.",
+                            text = stringResource(
+                                if (isSearching) R.string.online_fetching_prices else R.string.online_no_offers
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = inkSecondary
                         )
@@ -634,13 +733,17 @@ private fun OnlineSearchWhiteCard(
                             ),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text(text = "Satın Al'a Ekle", maxLines = 1)
+                            Text(text = stringResource(R.string.online_add_to_buy), maxLines = 1)
                         }
                         OutlinedButton(
                             onClick = onSaveToLibrary,
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text(text = "Kütüphaneye Ekle", color = inkPrimary, maxLines = 1)
+                            Text(
+                                text = stringResource(R.string.online_add_to_library),
+                                color = inkPrimary,
+                                maxLines = 1
+                            )
                         }
                     }
                 }
@@ -652,7 +755,7 @@ private fun OnlineSearchWhiteCard(
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(22.dp), color = accentBlue)
                         Text(
-                            text = "\"$query\" internette aranıyor ve fiyatlar getiriliyor...",
+                            text = stringResource(R.string.online_searching_message, query),
                             style = MaterialTheme.typography.bodyMedium,
                             color = inkPrimary
                         )
@@ -673,23 +776,23 @@ private fun OnlineSearchWhiteCard(
                                 contentColor = Color.White
                             )
                         ) {
-                            Text(text = "Tekrar Dene")
+                            Text(text = stringResource(R.string.action_retry))
                         }
                         TextButton(onClick = onClear) {
-                            Text(text = "Kapat", color = inkSecondary)
+                            Text(text = stringResource(R.string.action_close), color = inkSecondary)
                         }
                     }
                 }
 
                 else -> {
                     Text(
-                        text = "\"$query\" bu listede bulunamadı.",
+                        text = stringResource(R.string.online_not_found_title, query),
                         style = MaterialTheme.typography.titleSmall,
                         color = inkPrimary,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Barkodu okutulmamış bu kitabı internetten bilgileri ve fiyatlarıyla arayabilirsiniz.",
+                        text = stringResource(R.string.online_not_found_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = inkSecondary
                     )
@@ -701,7 +804,7 @@ private fun OnlineSearchWhiteCard(
                         ),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(text = "İnternette Ara (Fiyatıyla Getir)")
+                        Text(text = stringResource(R.string.online_search_button))
                     }
                 }
             }
@@ -736,24 +839,24 @@ private fun MissingMetadataBanner(
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(16.dp))
                     Text(
-                        text = progressText ?: "Eksik bilgiler tamamlanıyor...",
+                        text = progressText ?: stringResource(R.string.missing_meta_filling),
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
                 TextButton(onClick = onCancelFill) {
-                    Text(text = "İptal")
+                    Text(text = stringResource(R.string.action_cancel))
                 }
             } else {
                 Text(
-                    text = "$missingCount kitabın yazar veya yayınevi eksik.",
+                    text = stringResource(R.string.missing_meta_banner, missingCount),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
                     modifier = Modifier.weight(1f)
                 )
                 TextButton(onClick = onStartFill) {
-                    Text(text = "Tamamla")
+                    Text(text = stringResource(R.string.action_complete))
                 }
             }
         }
@@ -781,24 +884,29 @@ private fun LibraryStatsCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "$tabLabel Özeti (${stats.totalBooks} kitap)",
+                    text = stringResource(R.string.stats_title, tabLabel, stats.totalBooks),
                     style = MaterialTheme.typography.titleSmall
                 )
                 Text(
-                    text = if (expanded) "Gizle" else "Göster",
+                    text = stringResource(if (expanded) R.string.action_hide else R.string.action_show),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
             }
             if (expanded) {
                 Spacer(modifier = Modifier.height(6.dp))
+                val formattedTotal = String.format(trLocale, "%.2f TL", stats.estimatedTotalMinPrice)
                 Text(
-                    text = "Tahmini en düşük toplam değer: ${String.format(trLocale, "%.2f TL", stats.estimatedTotalMinPrice)} (${stats.pricedBooksCount} fiyatlı)",
+                    text = stringResource(
+                        R.string.stats_total_value,
+                        formattedTotal,
+                        stats.pricedBooksCount
+                    ),
                     style = MaterialTheme.typography.bodySmall
                 )
                 stats.topPublisher?.let { (pub, count) ->
                     Text(
-                        text = "En çok yayınevi: $pub ($count)",
+                        text = stringResource(R.string.stats_top_publisher, pub, count),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -807,7 +915,7 @@ private fun LibraryStatsCard(
                 }
                 stats.topAuthor?.let { (author, count) ->
                     Text(
-                        text = "En çok yazar: $author ($count)",
+                        text = stringResource(R.string.stats_top_author, author, count),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -849,12 +957,12 @@ private fun BookSummaryCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (onQuickMoveToLibrary != null) {
                         TextButton(onClick = onQuickMoveToLibrary) {
-                            Text(text = "Alındı")
+                            Text(text = stringResource(R.string.action_purchased))
                         }
                     }
                     TextButton(onClick = onDeleteClick) {
                         Text(
-                            text = "Sil",
+                            text = stringResource(R.string.action_delete),
                             color = MaterialTheme.colorScheme.error
                         )
                     }
@@ -901,9 +1009,12 @@ private fun BookSummaryCard(
             ) {
                 Text(
                     text = when {
-                        cheapest != null -> "En düşük: ${String.format(trLocale, "%.2f TL", cheapest.price)}"
-                        isFetchingPrices -> "Fiyatlar aranıyor..."
-                        else -> "Aktif fiyat bulunamadı"
+                        cheapest != null -> stringResource(
+                            R.string.card_lowest_price,
+                            String.format(trLocale, "%.2f TL", cheapest.price)
+                        )
+                        isFetchingPrices -> stringResource(R.string.card_searching_prices)
+                        else -> stringResource(R.string.card_no_active_price)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = when {
@@ -914,9 +1025,11 @@ private fun BookSummaryCard(
                 )
                 Text(
                     text = when {
-                        book.offers.isNotEmpty() && isFetchingPrices -> "${book.offers.size} fiyat • Güncelleniyor..."
-                        book.offers.isNotEmpty() -> "${book.offers.size} fiyat • Detay"
-                        else -> "Detay"
+                        book.offers.isNotEmpty() && isFetchingPrices ->
+                            stringResource(R.string.card_offers_updating, book.offers.size)
+                        book.offers.isNotEmpty() ->
+                            stringResource(R.string.card_offers_detail, book.offers.size)
+                        else -> stringResource(R.string.card_detail_only)
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
